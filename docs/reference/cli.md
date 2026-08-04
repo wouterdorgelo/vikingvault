@@ -272,7 +272,7 @@ python viking.py --version
 ```
 
 ```text
-viking.py 4.1.0
+viking.py 1.0.0
 ```
 
 The application version is independent of the vault format version, which is currently 1.

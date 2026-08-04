@@ -11,7 +11,7 @@ One JSON object per line (JSONL), appended with `O_APPEND`, keys sorted alphabet
 | Field | Type | Always present | Meaning |
 | --- | --- | --- | --- |
 | `application` | string | yes | Always `Viking Vault` |
-| `application_version` | string | yes | Application version, currently `4.1.0` |
+| `application_version` | string | yes | Application version, currently `1.0.0` |
 | `format_version` | integer | yes | Vault format version the tool writes, currently `1` |
 | `operation` | string | yes | `encrypt`, `decrypt`, `rotate` or `check` |
 | `success` | boolean | yes | Whether the operation completed |
@@ -27,15 +27,15 @@ Every operation writes a **start** record before it runs and an **outcome** reco
 A crash between the two leaves only the start record, which is how you spot an operation that never completed.
 
 ```json
-{"application":"Viking Vault","application_version":"4.1.0","error_type":"started","format_version":1,"operation":"encrypt","success":false,"timestamp":"2026-08-04T07:58:08.386967+00:00"}
-{"application":"Viking Vault","application_version":"4.1.0","format_version":1,"input_bytes":28,"operation":"encrypt","output_bytes":344,"success":true,"timestamp":"2026-08-04T07:58:08.639244+00:00"}
+{"application":"Viking Vault","application_version":"1.0.0","error_type":"started","format_version":1,"operation":"encrypt","success":false,"timestamp":"2026-08-04T15:45:22.769923+00:00"}
+{"application":"Viking Vault","application_version":"1.0.0","format_version":1,"input_bytes":28,"operation":"encrypt","output_bytes":344,"success":true,"timestamp":"2026-08-04T15:45:22.969643+00:00"}
 ```
 
 A failed decryption looks like this:
 
 ```json
-{"application":"Viking Vault","application_version":"4.1.0","error_type":"started","format_version":1,"operation":"decrypt","success":false,"timestamp":"2026-08-04T07:58:09.263499+00:00"}
-{"application":"Viking Vault","application_version":"4.1.0","error_type":"VaultError","format_version":1,"operation":"decrypt","success":false,"timestamp":"2026-08-04T07:58:09.484035+00:00"}
+{"application":"Viking Vault","application_version":"1.0.0","error_type":"started","format_version":1,"operation":"decrypt","success":false,"timestamp":"2026-08-04T15:45:23.437571+00:00"}
+{"application":"Viking Vault","application_version":"1.0.0","error_type":"VaultError","format_version":1,"operation":"decrypt","success":false,"timestamp":"2026-08-04T15:45:23.655381+00:00"}
 ```
 
 `error_type` names the exception class, never the message. A wrong password and a corrupt vault both appear as `VaultError` — the log deliberately does not distinguish them.

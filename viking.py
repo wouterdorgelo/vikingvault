@@ -55,7 +55,7 @@ from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 from cryptography.hazmat.primitives.kdf.argon2 import Argon2id
 
 APP_NAME: Final = "Viking Vault"
-APP_VERSION: Final = "4.1.0"
+APP_VERSION: Final = "1.0.0"
 MAGIC: Final = b"VV"
 KDF_ARGON2ID: Final = 1
 AEAD_AES256_GCM: Final = 1

@@ -140,7 +140,7 @@ MUTATIONS: list[tuple[str, object, str]] = [
     ("unknown digest", _edit("docs/reference/audit-log.md", "# Audit log",
                              "# Audit log\n\n" + "a" * 64),
      "every SHA-256 is a known test vector"),
-    ("stale version", _edit("viking.py", 'APP_VERSION: Final = "4.1.0"',
+    ("stale version", _edit("viking.py", 'APP_VERSION: Final = "1.0.0"',
                             'APP_VERSION: Final = "9.9.9"'),
      "every application version is current"),
     ("undocumented subcommand", _edit(

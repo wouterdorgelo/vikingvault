@@ -22,8 +22,8 @@ python viking.py decrypt notes.vault recovered.txt --audit-log audit.jsonl
 One JSON object per line. Every operation writes **two** records — one when it starts, one when it finishes.
 
 ```json
-{"application":"Viking Vault","application_version":"4.1.0","error_type":"started","format_version":1,"operation":"encrypt","success":false,"timestamp":"2026-08-04T07:58:08.386967+00:00"}
-{"application":"Viking Vault","application_version":"4.1.0","format_version":1,"input_bytes":28,"operation":"encrypt","output_bytes":344,"success":true,"timestamp":"2026-08-04T07:58:08.639244+00:00"}
+{"application":"Viking Vault","application_version":"1.0.0","error_type":"started","format_version":1,"operation":"encrypt","success":false,"timestamp":"2026-08-04T15:45:22.769923+00:00"}
+{"application":"Viking Vault","application_version":"1.0.0","format_version":1,"input_bytes":28,"operation":"encrypt","output_bytes":344,"success":true,"timestamp":"2026-08-04T15:45:22.969643+00:00"}
 ```
 
 The first record has `success: false` and `error_type: "started"`. **That is a marker, not a failure.** Judge an operation by its second record.
@@ -41,8 +41,8 @@ for line in open("audit.jsonl", encoding="utf-8"):
 ```
 
 ```text
-2026-08-04T07:58:08.386967+00:00 encrypt started
-2026-08-04T07:58:08.639244+00:00 encrypt ok
+2026-08-04T15:45:22.769923+00:00 encrypt started
+2026-08-04T15:45:22.969643+00:00 encrypt ok
 ```
 
 ## Find operations that failed
