@@ -113,10 +113,13 @@ points at a door that is not there:
 Verify it took:
 
 ```bash
-gh api repos/OWNER/REPO --jq '.security_and_analysis.private_vulnerability_reporting.status'
+gh api repos/OWNER/REPO/private-vulnerability-reporting --jq '.enabled'
 ```
 
-Anything other than `enabled` means a finder has nowhere to go.
+It must print `true`. Note the dedicated endpoint: this setting does **not**
+appear under `security_and_analysis` on the repository object, so querying
+there returns nothing whether it is on or off — which reads exactly like a
+failure and is not one.
 
 ## 9. Store the secrets, and keep them
 
