@@ -1,0 +1,72 @@
+name: CI
+
+# Both gates run on every change. self-test guards the crypto and the format;
+# check_docs guards the documentation and the absence of secrets.
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install -r requirements-dev.txt
+
+      - name: Unit tests
+        run: python -m unittest discover -s tests -t . -v
+
+      - name: Cryptographic regression tests
+        run: python viking.py self-test
+
+      - name: Documentation and secret checks
+        run: python tools/check_docs.py
+
+      - name: Challenge vault is still readable
+        run: python viking.py check challenge.vault
+
+      - name: Round-trip without prompts
+        shell: bash
+        run: |
+          set -e
+          printf 'a-ci-password-of-at-least-twenty-characters\n' > ci-key.txt
+          printf 'round trip under CI' > ci-in.txt
+          python viking.py encrypt ci-in.txt ci.vault --password-file ci-key.txt
+          python viking.py check ci.vault
+          python viking.py decrypt ci.vault ci-out.txt --password-file ci-key.txt
+          cmp ci-in.txt ci-out.txt
+          rm -f ci-key.txt ci-in.txt ci.vault ci-out.txt
+
+  secrets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: No secret ever committed, in any revision
+        run: |
+          set -e
+          leaked=$(git log --all --name-only --pretty=format: \
+            | sort -u \
+            | grep -E '(^|/)(challenge\.txt|challenge-key\.txt)$|key\.txt$' || true)
+          if [ -n "$leaked" ]; then
+            echo "Secret files present in history:"
+            echo "$leaked"
+            exit 1
+          fi
+          echo "No secret files in any revision."
