@@ -1,7 +1,7 @@
 # Development only. The tool itself needs nothing beyond cryptography, which
 # viking.py declares in its PEP 723 metadata; it is repeated here so a fresh
 # checkout can run the tests at all. check_docs.py fails if the two pins drift.
-cryptography==46.0.4
+cryptography==50.0.0
 
 # Measuring coverage. Not a build gate -- see docs/README.md.
 coverage==7.*
