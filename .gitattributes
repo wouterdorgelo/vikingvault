@@ -1,0 +1,6 @@
+# Keep stored blobs on LF, whatever the checkout platform does.
+* text=auto
+
+# A vault is ciphertext, not text. Treating it as binary means git never
+# translates it, so the published challenge stays byte-identical everywhere.
+*.vault -text

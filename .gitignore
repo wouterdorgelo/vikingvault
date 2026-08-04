@@ -1,0 +1,30 @@
+# Secrets — never commit these.
+#
+# challenge.txt is the plaintext of the published challenge, and
+# challenge-key.txt is its password. Publishing either one ends the challenge.
+challenge.txt
+challenge-key.txt
+
+# Keyfiles written by --password-out, and files read by --password-file.
+*key*.txt
+*password*.txt
+
+# Working files from the tutorial and how-to guides.
+notes.txt
+notes.vault
+tampered.vault
+recovered.txt
+*.jsonl
+
+__pycache__/
+
+# Editor settings: the shared test configuration is committed, the rest of
+# .vscode is personal (window state, launch profiles, logs).
+.vscode/*
+!.vscode/settings.json
+
+# Virtual environments. Kept out of the tree entirely: the doc checker and the
+# mutation tests walk the project, and a populated venv is 1800-odd files.
+.venv/
+venv/
+env/

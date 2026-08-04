@@ -1,0 +1,19 @@
+{
+  // Committed on purpose: opening this folder should make the test suite
+  // runnable without anyone having to work out the discovery arguments.
+  // Nothing here is machine-specific -- keep it that way, and keep personal
+  // settings out (see .gitignore).
+  "python.testing.unittestEnabled": true,
+  "python.testing.pytestEnabled": false,
+  "python.testing.unittestArgs": ["-v", "-s", "tests", "-t", ".", "-p", "test_*.py"],
+
+  // The virtual environment lives at the project root. The interpreter path
+  // itself is deliberately not pinned: it differs between Windows and POSIX.
+  "python-envs.pythonProjects": [
+    {
+      "path": ".",
+      "envManager": "ms-python.python:venv",
+      "packageManager": "ms-python.python:pip"
+    }
+  ]
+}

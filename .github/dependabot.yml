@@ -1,0 +1,21 @@
+version: 2
+
+# Workflow actions only, deliberately.
+#
+# The runtime dependency is pinned in three places at once -- viking.py's PEP
+# 723 metadata, requirements-dev.txt and the README -- and check_docs.py fails
+# unless all three agree. An automated bump would touch one of them and open a
+# pull request that cannot merge, so that dependency is updated by hand.
+# Security alerts for it come from Dependabot alerts, a repository setting
+# rather than this file.
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    # One pull request for all actions rather than one each: they are updated
+    # together anyway, and CI has to pass for the set.
+    groups:
+      actions:
+        patterns:
+          - "*"
