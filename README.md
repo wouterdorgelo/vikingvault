@@ -64,6 +64,10 @@ The ciphertext is in [`challenge.vault`](challenge.vault). Verify it with `pytho
 
 The algorithm being public is by design. What the challenge does and does not prove is discussed in the [threat model](docs/explanation/threat-model.md); how to regenerate it is in [publish the challenge](docs/how-to/publish-the-challenge.md).
 
+## Security
+
+Found a weakness? Report it privately — see [SECURITY.md](SECURITY.md). That includes breaking the challenge.
+
 ## License
 
 MIT — see [LICENCE.md](LICENCE.md).

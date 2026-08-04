@@ -99,7 +99,26 @@ Among its checks are four about secrets: neither file is in the working tree, bo
 
 The CI workflow runs the same checks on every push, plus a scan of the full history.
 
-## 8. Store the secrets, and keep them
+## 8. Turn on private vulnerability reporting
+
+The challenge invites people to break this, and [SECURITY.md](../../SECURITY.md)
+tells them to report privately through GitHub. That channel does not exist on a
+private repository — it appears only once the repository is public.
+
+Enable it in the same breath as making the repository public, or the policy
+points at a door that is not there:
+
+**Settings → Security → Private vulnerability reporting → Enable**
+
+Verify it took:
+
+```bash
+gh api repos/OWNER/REPO --jq '.security_and_analysis.private_vulnerability_reporting.status'
+```
+
+Anything other than `enabled` means a finder has nowhere to go.
+
+## 9. Store the secrets, and keep them
 
 | File | Why it must stay private |
 | --- | --- |
