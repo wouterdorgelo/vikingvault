@@ -94,6 +94,8 @@ If you edit these docs, follow these rules.
 
   All three run in CI on every push, across Linux, macOS and Windows — see [`.github/workflows/ci.yml`](../.github/workflows/ci.yml). The README drifted out of sync with the code once already; this is what stops it happening quietly again.
 
+  `main` is protected: it cannot be force-pushed or deleted, and a pull request cannot merge until all four CI jobs pass. The gates are a rule for contributions, not an agreement.
+
 - **Coverage is measured locally, and deliberately not enforced:**
 
   ```bash
