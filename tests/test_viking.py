@@ -148,6 +148,15 @@ class RuneCodecTests(VaultTestCase):
             viking.rune_decode(viking.RUNES[0] * 5)
 
 
+class SizeLimitTests(unittest.TestCase):
+    def test_payload_and_rune_limits_match_the_format_document(self) -> None:
+        # 13-byte header + 16-byte salt + 12-byte nonce + 1,000,000-byte plaintext + 16-byte tag.
+        expected_payload = 1_000_057
+        self.assertEqual(viking.max_payload_bytes(), expected_payload)
+        self.assertEqual(viking.max_rune_characters(), 1_333_410)
+        self.assertEqual(viking.max_rune_characters(), (expected_payload * 4 + 2) // 3)
+
+
 class HeaderTests(VaultTestCase):
     fast_kdf = False
 
