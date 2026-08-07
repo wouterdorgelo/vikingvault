@@ -18,6 +18,7 @@ shipped parameters work end to end.
 from __future__ import annotations
 
 import contextlib
+import dataclasses
 import importlib.util
 import io
 import json
@@ -1331,6 +1332,18 @@ class ShippedProfileTests(VaultTestCase):
     def test_every_profile_fits_the_header_format(self) -> None:
         for profile in viking.PROFILES.values():
             self.assertEqual(len(viking.build_header(profile)), viking.HEADER_LEN)
+
+
+class DescriptionTests(unittest.TestCase):
+    """Tests for algorithm description fallbacks when unknown IDs are supplied."""
+
+    def test_describe_kdf_unknown_id(self) -> None:
+        profile = dataclasses.replace(viking.PROFILES[1], kdf_id=99)
+        self.assertEqual(viking.describe_kdf(profile), "unknown KDF id 99")
+
+    def test_describe_aead_unknown_id(self) -> None:
+        profile = dataclasses.replace(viking.PROFILES[1], aead_id=99)
+        self.assertEqual(viking.describe_aead(profile), "unknown AEAD id 99")
 
 
 if __name__ == "__main__":
