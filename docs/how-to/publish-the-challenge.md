@@ -1,8 +1,8 @@
 # Publish the challenge
 
-Generate the challenge ciphertext and put it in the README.
+Generate the challenge ciphertext and publish it as `challenge.vault`.
 
-The README carries a standing challenge: a page of text, encrypted, with the source public and the password withheld. The ciphertext block ships as a placeholder — this is how you fill it.
+The README carries a standing challenge: a page of text, encrypted, with the source public and the password withheld. The README links to `challenge.vault` rather than inlining it — this is how you produce that file.
 
 > **Work outside the repository.** The plaintext and the password must never live in the project folder. A `.gitignore` entry does not keep a file out of a zip, a release asset, a backup or a hand-made copy — only absence does. `tools/check_docs.py` fails if either file reappears here.
 

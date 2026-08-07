@@ -46,7 +46,7 @@ Task-oriented. You know what you want; these show you how.
 | [Enable audit logging](how-to/enable-audit-logging.md) | How do I record what happened, and read the log? |
 | [Add a format version](how-to/add-a-format-version.md) | How do I change the crypto parameters without breaking old vaults? |
 | [Diagnose a failed decrypt](how-to/diagnose-a-failed-decrypt.md) | Decryption failed — is it the password, the file, or my build? |
-| [Publish the challenge](how-to/publish-the-challenge.md) | How do I generate the challenge ciphertext and put it in the README? |
+| [Publish the challenge](how-to/publish-the-challenge.md) | How do I generate the challenge ciphertext and publish it as `challenge.vault`? |
 
 ## Reference
 
