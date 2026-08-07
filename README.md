@@ -70,4 +70,4 @@ Found a weakness? Report it privately — see [SECURITY.md](SECURITY.md). That i
 
 ## License
 
-MIT — see [LICENCE.md](LICENCE.md).
+MIT — see [LICENSE.md](LICENSE.md).
