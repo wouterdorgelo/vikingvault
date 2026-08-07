@@ -2,6 +2,8 @@
 
 Why Viking Vault is built the way it is. Read this to understand the reasoning; for exact values see the [vault format](../reference/vault-format.md).
 
+If the vocabulary is new — KDF, salt, nonce, tag, AAD — start with [how the crypto works](how-the-crypto-works.md), which explains the terms and follows the data through the code. This page assumes them and argues the choices.
+
 ## Why Argon2id
 
 Argon2id won the Password Hashing Competition, is specified in [RFC 9106](https://www.rfc-editor.org/rfc/rfc9106), and is OWASP's first recommendation for password storage.

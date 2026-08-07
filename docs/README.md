@@ -65,6 +65,7 @@ Understanding-oriented. Why the tool is built the way it is.
 
 | Document | What it answers |
 | --- | --- |
+| [How the crypto works](explanation/how-the-crypto-works.md) | What is a KDF, a salt, a nonce, a tag — and what happens to my file, step by step? |
 | [Cryptographic design](explanation/cryptographic-design.md) | Why Argon2id? Why authenticate the header? Why a fresh salt every time? |
 | [Format versioning](explanation/format-versioning.md) | Why is a released profile frozen, and what happens if you edit one? |
 | [Operational safety](explanation/operational-safety.md) | How does the tool avoid losing files or leaking secrets? |
@@ -81,20 +82,9 @@ If you edit these docs, follow these rules.
 - **Diagrams are Mermaid, never images.** Put one sentence above each diagram saying the same thing in words, so the page still reads where Mermaid does not render.
 - **Every number comes from a real run.** Never copy a value from another document, and never estimate one.
 - **Never put a secret in the repository.** The challenge plaintext and password live outside it — see [publish the challenge](how-to/publish-the-challenge.md). An ignore rule does not keep a file out of a zip or a backup; only absence does.
-- **Run all three gates before committing:**
+- **Run the four gates before committing.** The commands, and what each one catches, are in [CONTRIBUTING.md](../CONTRIBUTING.md#the-four-gates). The gate that reads these pages is `check_docs`, which verifies that constants, every command and option, error messages, links, conventions and example output still match `viking.py`, and that no secret has entered the repository. The README drifted out of sync with the code once already; this is what stops it happening quietly again.
 
-  ```bash
-  pip install -r requirements-dev.txt
-  python -m unittest discover -s tests -t .
-  python viking.py self-test
-  python tools/check_docs.py
-  ```
-
-  The unit tests cover what `self-test` cannot reach: path validation, permissions, atomic writes, the preflight matrix and the CLI flow — the layer where every real defect has actually been found. `self-test` guards the crypto and the vault format. `check_docs` verifies that constants, every command and option, error messages, links, conventions and example output still match `viking.py`, and that no secret has entered the repository.
-
-  All three run in CI on every push, across Linux, macOS and Windows — see [`.github/workflows/ci.yml`](../.github/workflows/ci.yml). The README drifted out of sync with the code once already; this is what stops it happening quietly again.
-
-  `main` is protected: it cannot be force-pushed or deleted, and a pull request cannot merge until all four CI jobs pass. The gates are a rule for contributions, not an agreement.
+  All four run in CI on every push, across Linux, macOS and Windows — see [`.github/workflows/ci.yml`](../.github/workflows/ci.yml). `main` is protected: it cannot be force-pushed or deleted, and a pull request cannot merge until all four required checks pass. The gates are a rule for contributions, not an agreement.
 
 - **Coverage is measured locally, and deliberately not enforced:**
 

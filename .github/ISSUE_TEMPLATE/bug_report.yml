@@ -1,0 +1,80 @@
+name: Bug report
+description: Something behaves differently from what the documentation says.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: >-
+        **Stop if this is a security problem.** Do not describe a way to read a
+        vault without its password, or to modify one undetected, in a public
+        issue. Use the private advisory link on the previous page.
+
+
+        **Never paste a password, a keyfile, or a vault holding anything real.**
+        If you need to show a vault, make a throwaway one with a throwaway
+        password.
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What did you expect, and what did you get instead?
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: How to reproduce
+      description: >-
+        The exact commands, in order. Redact filenames if you need to, but keep
+        the flags — most path-related bugs live in the flag combination.
+      render: bash
+    validations:
+      required: true
+
+  - type: input
+    id: os
+    attributes:
+      label: Operating system
+      placeholder: "Windows 11 / Ubuntu 24.04 / macOS 15"
+    validations:
+      required: true
+
+  - type: input
+    id: python
+    attributes:
+      label: Python version
+      description: Output of `python --version`.
+      placeholder: "3.11.9"
+    validations:
+      required: true
+
+  - type: input
+    id: cryptography
+    attributes:
+      label: cryptography version
+      description: >-
+        Output of `python -c "import cryptography; print(cryptography.__version__)"`.
+        The pinned version is the supported one; a different one is useful to know.
+      placeholder: "46.0.4"
+    validations:
+      required: true
+
+  - type: textarea
+    id: gates
+    attributes:
+      label: Gate output
+      description: >-
+        If a gate fails, paste its output. `python viking.py self-test` and
+        `python tools/check_docs.py` are the two most useful.
+      render: text
+
+  - type: input
+    id: filesystem
+    attributes:
+      label: Filesystem, if the problem involves writing a file
+      description: >-
+        Viking Vault refuses to write where it cannot make a file private.
+        Network shares, FAT32/exFAT and some sandboxes are expected refusals.
+      placeholder: "local NTFS / ext4 / SMB share / Dropbox folder"

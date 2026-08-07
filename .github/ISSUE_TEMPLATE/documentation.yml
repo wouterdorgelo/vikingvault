@@ -1,0 +1,48 @@
+name: Documentation problem
+description: A page is wrong, out of date, missing, or hard to follow.
+labels: ["documentation"]
+body:
+  - type: markdown
+    attributes:
+      value: >-
+        Documentation problems are real problems here — the docs are checked
+        against the code by `tools/check_docs.py`, and anything it cannot check
+        is exactly where errors survive.
+
+  - type: input
+    id: page
+    attributes:
+      label: Which page
+      description: A path, or a link.
+      placeholder: "docs/explanation/threat-model.md"
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong
+      description: >-
+        Quote the sentence if you can. If it contradicts the code or another
+        page, say which.
+    validations:
+      required: true
+
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: What it should say
+      description: Optional. A rough sentence is more useful than nothing.
+
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of problem
+      options:
+        - Factually wrong — it does not match the code
+        - Out of date — it matched once
+        - Missing — the page does not cover this
+        - Confusing — correct, but hard to follow
+        - Broken link or example
+    validations:
+      required: true

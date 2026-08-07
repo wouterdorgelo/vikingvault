@@ -54,18 +54,18 @@ The tempting response is exactly the wrong one. The test says "the hash does not
 
 ## A worked example
 
-This is not hypothetical. Viking Vault version 3 shipped a change that raised the scrypt cost from N=2¹⁷ to N=2¹⁸ by editing profile 1 in place.
+Suppose a future release raised the Argon2id memory cost from 256 MiB to 512 MiB, and did it the tempting way — by editing profile 1 in place rather than adding a version.
 
-Everything looked fine. The code was correct, the new parameters were genuinely stronger, and encryption and decryption round-tripped perfectly — for vaults created after the change.
+Everything would look right. The code would be correct, the new parameters genuinely stronger, and encryption and decryption would round-trip perfectly — for vaults written after the change.
 
-Two things were broken:
+Two things would be broken:
 
-1. **Every existing vault was dead.** Their headers said N=2¹⁷; the rebuilt profile said N=2¹⁸; the byte comparison failed. Confirmed by encrypting a vault with the old profile and trying to read it back: `The header contains unsupported cryptographic parameters.`
-2. **The self-test was failing** with `Fixed test vector for format version 1 differs`, which is precisely what it exists to do.
+1. **Every existing vault would be dead.** Their headers record the old memory cost; the header rebuilt from the edited profile claims the new one; the byte comparison fails. The symptom is `The header contains unsupported cryptographic parameters.` on a file that is completely intact and whose password is completely correct.
+2. **The self-test would fail** with `Fixed test vector for format version 1 differs`, which is precisely what it exists to do.
 
-The repair was to restore profile 1 to N=2¹⁷ and add the stronger parameters as a new version. The proof that the restore was exact: the self-test hash for version 1 came back byte-identical to the value that had been in the file all along.
+The repair is to restore profile 1 exactly and add the stronger parameters as a new version. The self-test is also the proof that the restore was exact: the vector for version 1 comes back byte-identical to the value that was there all along.
 
-Had the hash been "updated" instead, the test would have gone green and the data loss would have shipped silently.
+Had that vector been "updated" instead, the test would have gone green and the data loss would have shipped silently — with the only evidence of it deleted in the same commit.
 
 ## Testing old versions matters
 

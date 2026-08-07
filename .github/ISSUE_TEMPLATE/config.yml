@@ -1,0 +1,18 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security vulnerability (private)
+    url: https://github.com/wouterdorgelo/vikingvault/security/advisories/new
+    about: >-
+      Never report a security problem in a public issue. This opens a private
+      advisory visible only to you and the maintainer. Breaking the challenge
+      counts as a security report.
+  - name: Security policy
+    url: https://github.com/wouterdorgelo/vikingvault/blob/main/SECURITY.md
+    about: >-
+      What is in scope, what is documented rather than fixed, and what happens
+      if you break the challenge.
+  - name: Contributing guide
+    url: https://github.com/wouterdorgelo/vikingvault/blob/main/CONTRIBUTING.md
+    about: >-
+      Setup, the four gates, and the ground rules for changes to a security
+      tool. Read this before opening a pull request.

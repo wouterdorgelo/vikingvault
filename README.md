@@ -1,5 +1,7 @@
 # Viking Vault
 
+[![CI](https://github.com/wouterdorgelo/vikingvault/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/wouterdorgelo/vikingvault/actions/workflows/ci.yml)
+
 **Local, authenticated file encryption with rune-only output.**
 
 Viking Vault encrypts a small file (or a short piece of text) under a password, authenticates it so any tampering is detected, and serializes the result as Elder Futhark runes (ᚠᚢᚦ…). Everything runs locally — nothing is sent anywhere.
