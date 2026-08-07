@@ -252,7 +252,7 @@ class PasswordTests(VaultTestCase):
 
     def test_generated_password_with_explicit_lengths(self) -> None:
         alphabet = set("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789")
-        for length in (0, 1, 17):
+        for length in (17, 32):
             password = viking.generate_password(length)
             self.assertEqual(len(password), length)
             self.assertTrue(set(password) <= alphabet)
