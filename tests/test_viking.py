@@ -25,6 +25,7 @@ import json
 import math
 import os
 import stat
+import string
 import sys
 import tempfile
 import unittest
@@ -229,6 +230,25 @@ class PasswordTests(VaultTestCase):
 
     def test_generated_passwords_differ(self) -> None:
         self.assertNotEqual(viking.generate_password(), viking.generate_password())
+
+    def test_explicit_length_is_honoured(self) -> None:
+        password = viking.generate_password(12)
+        self.assertEqual(len(password), 12)
+        self.assertTrue(password.isalnum())
+
+    def test_length_one(self) -> None:
+        password = viking.generate_password(1)
+        self.assertEqual(len(password), 1)
+        self.assertIn(password, string.ascii_letters + string.digits)
+
+    def test_length_zero(self) -> None:
+        # Surprising, not fixed here (see issue #4): generate_password(0)
+        # silently returns "" instead of rejecting the length, and "" is
+        # not itself alnum, so the alphabet is checked via containment
+        # rather than str.isalnum().
+        password = viking.generate_password(0)
+        self.assertEqual(password, "")
+        self.assertTrue(set(password) <= set(string.ascii_letters + string.digits))
 
     def test_rejects_empty(self) -> None:
         with self.assertRaisesRegex(viking.VaultError, "must not be empty"):
