@@ -1,0 +1,71 @@
+name: Change proposal
+description: Propose a change to the crypto, the vault format, the dependency, or the scope.
+labels: ["proposal"]
+body:
+  - type: markdown
+    attributes:
+      value: >-
+        Open this **before** writing the code. Changes in these areas are not
+        judged on whether the patch is good — they are judged on whether the
+        change should happen at all, and finding that out afterwards wastes your
+        time rather than mine.
+
+
+        Documentation fixes, tests and bug fixes need no proposal. Open a pull
+        request directly.
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: What does this touch
+      options:
+        - Key derivation, the cipher, the header, or the AAD binding
+        - The vault format or a new format version
+        - The pinned runtime dependency, or a new one
+        - Project scope — a second module, packaging, a new interface
+        - Something else that felt like it needed discussion first
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What you want to change
+    validations:
+      required: true
+
+  - type: textarea
+    id: why
+    attributes:
+      label: Why
+      description: >-
+        What goes wrong today. A concrete failure is worth more than a general
+        improvement.
+    validations:
+      required: true
+
+  - type: textarea
+    id: compatibility
+    attributes:
+      label: What happens to vaults that already exist
+      description: >-
+        Required for anything touching the crypto or the format. A released
+        entry in `PROFILES` can never be edited — vaults resolve their
+        parameters by version byte, so an edit makes them permanently
+        undecryptable. If this needs a new format version, say so.
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: read
+    attributes:
+      label: Before submitting
+      options:
+        - label: >-
+            I have read the scope section of CONTRIBUTING.md and the reasoning
+            in docs/explanation/format-versioning.md.
+          required: true
+        - label: >-
+            I understand that adding a runtime dependency or a second module
+            changes what this project is, and needs agreement before code.
+          required: true
