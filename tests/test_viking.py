@@ -1370,6 +1370,18 @@ class ShippedProfileTests(VaultTestCase):
             self.assertEqual(len(viking.build_header(profile)), viking.HEADER_LEN)
 
 
+class SelfTestGuardTests(VaultTestCase):
+    """run_self_test() must refuse to run if a profile has no fixed vector."""
+
+    def test_refuses_a_profile_with_no_test_vector(self) -> None:
+        # setUp (fast_kdf defaults to True) registers FAST_PROFILE as version
+        # 99 without adding a matching SELF_TEST_VECTORS entry, so the guard
+        # should trip on it directly -- no extra setup needed.
+        self.assertNotIn(FAST_VERSION, viking.SELF_TEST_VECTORS)
+        with self.assertRaisesRegex(viking.VaultError, r"\[99\]"):
+            viking.run_self_test()
+
+
 class DescriptionTests(unittest.TestCase):
     """Tests for algorithm description fallbacks when unknown IDs are supplied."""
 
