@@ -22,6 +22,7 @@ import dataclasses
 import importlib.util
 import io
 import json
+import math
 import os
 import stat
 import string
@@ -147,6 +148,41 @@ class RuneCodecTests(VaultTestCase):
         # A single trailing character cannot complete a base64 quantum.
         with self.assertRaisesRegex(viking.VaultError, "malformed"):
             viking.rune_decode(viking.RUNES[0] * 5)
+
+
+class SizeLimitTests(VaultTestCase):
+    """max_payload_bytes() and max_rune_characters() against the documented figures."""
+
+    def test_max_payload_bytes_matches_the_documented_value(self) -> None:
+        self.assertEqual(viking.max_payload_bytes(), 1_000_057)
+
+    def test_max_payload_bytes_is_header_salt_nonce_plaintext_and_tag(self) -> None:
+        profile = viking.PROFILES[1]
+        expected = (
+            viking.HEADER_LEN
+            + profile.salt_len
+            + profile.nonce_len
+            + viking.MAX_PLAINTEXT_BYTES
+            + viking.TAG_LEN
+        )
+        self.assertEqual(viking.max_payload_bytes(), expected)
+
+        # setUp (fast_kdf defaults to True) also registers FAST_PROFILE, and
+        # max_payload_bytes() takes a max across every registered profile.
+        # It does not change the value above because FAST_PROFILE shares
+        # profile 1's salt_len and nonce_len -- checked here rather than
+        # assumed.
+        self.assertEqual(
+            (FAST_PROFILE.salt_len, FAST_PROFILE.nonce_len),
+            (profile.salt_len, profile.nonce_len),
+        )
+
+    def test_max_rune_characters_matches_the_documented_value(self) -> None:
+        self.assertEqual(viking.max_rune_characters(), 1_333_410)
+
+    def test_max_rune_characters_is_the_base64_expansion_of_the_payload(self) -> None:
+        payload = viking.max_payload_bytes()
+        self.assertEqual(viking.max_rune_characters(), math.ceil(payload * 4 / 3))
 
 
 class HeaderTests(VaultTestCase):
@@ -1352,6 +1388,18 @@ class ShippedProfileTests(VaultTestCase):
     def test_every_profile_fits_the_header_format(self) -> None:
         for profile in viking.PROFILES.values():
             self.assertEqual(len(viking.build_header(profile)), viking.HEADER_LEN)
+
+
+class SelfTestGuardTests(VaultTestCase):
+    """run_self_test() must refuse to run if a profile has no fixed vector."""
+
+    def test_refuses_a_profile_with_no_test_vector(self) -> None:
+        # setUp (fast_kdf defaults to True) registers FAST_PROFILE as version
+        # 99 without adding a matching SELF_TEST_VECTORS entry, so the guard
+        # should trip on it directly -- no extra setup needed.
+        self.assertNotIn(FAST_VERSION, viking.SELF_TEST_VECTORS)
+        with self.assertRaisesRegex(viking.VaultError, r"\[99\]"):
+            viking.run_self_test()
 
 
 class DescriptionTests(unittest.TestCase):
