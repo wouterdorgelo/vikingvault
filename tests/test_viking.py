@@ -250,6 +250,13 @@ class PasswordTests(VaultTestCase):
         self.assertEqual(password, "")
         self.assertTrue(set(password) <= set(string.ascii_letters + string.digits))
 
+    def test_generated_password_with_explicit_lengths(self) -> None:
+        alphabet = set("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789")
+        for length in (0, 1, 17):
+            password = viking.generate_password(length)
+            self.assertEqual(len(password), length)
+            self.assertTrue(set(password) <= alphabet)
+
     def test_rejects_empty(self) -> None:
         with self.assertRaisesRegex(viking.VaultError, "must not be empty"):
             viking.validate_password("", creating=False)
